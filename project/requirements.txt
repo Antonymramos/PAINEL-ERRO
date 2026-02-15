@@ -1,0 +1,41 @@
+# Django and Core
+Django==4.2.9
+psycopg[binary]==3.3.2
+python-dotenv==1.0.0
+
+# Django REST Framework
+djangorestframework==3.14.0
+
+# Django Channels (WebSocket)
+channels==4.0.0
+channels-redis==4.1.0
+daphne==4.0.0
+
+# Redis
+redis==5.0.1
+
+# Celery (Async tasks)
+celery==5.3.4
+
+# Browser automation
+playwright==1.58.0
+
+# Greenlet (pin for Python 3.14 wheel)
+greenlet==3.3.1
+
+# Computer Vision & OCR
+opencv-python==4.9.0.80
+pytesseract==0.3.10
+Pillow==12.1.0
+
+# Numpy
+numpy==2.4.2
+
+# CORS
+django-cors-headers==4.3.1
+
+# Utilities
+python-dateutil==2.8.2
+
+# Development
+ipython==8.20.0

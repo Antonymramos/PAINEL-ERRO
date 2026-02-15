@@ -1,0 +1,742 @@
+/**\n * Estilos para Dashboard de Análise Dual\n */
+\n\n:root {
+    \n --primary-color: #2563eb;
+    \n --secondary-color: #7c3aed;
+    \n --success-color: #10b981;
+    \n --warning-color: #f59e0b;
+    \n --danger-color: #ef4444;
+    \n --dark-bg: #1f2937;
+    \n --darker-bg: #111827;
+    \n --light-text: #f3f4f6;
+    \n --border-color: #374151;
+    \n --success-bg: rgba(16, 185, 129, 0.1);
+    \n --danger-bg: rgba(239, 68, 68, 0.1);
+    \n
+}
+
+\n\n* {
+    \n margin: 0;
+    \n padding: 0;
+    \n box-sizing: border-box;
+    \n
+}
+
+\n\nbody {
+    \n font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    \n background-color: var(--darker-bg);
+    \n color: var(--light-text);
+    \n line-height: 1.6;
+    \n
+}
+
+\n\n.dual-analysis-container {
+    \n max-width: 1400px;
+    \n margin: 0 auto;
+    \n padding: 20px;
+    \n
+}
+
+\n\n
+
+/* Header */
+\n.header {
+    \n text-align: center;
+    \n margin-bottom: 30px;
+    \n padding: 30px 0;
+    \n border-bottom: 2px solid var(--primary-color);
+    \n
+}
+
+\n\n.header h1 {
+    \n font-size: 2.5rem;
+    \n margin-bottom: 10px;
+    \n background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    \n -webkit-background-clip: text;
+    \n -webkit-text-fill-color: transparent;
+    \n background-clip: text;
+    \n
+}
+
+\n\n.header p {
+    \n color: #9ca3af;
+    \n font-size: 1.1rem;
+    \n
+}
+
+\n\n
+
+/* Source Selection */
+\n.source-selection {
+    \n background-color: var(--dark-bg);
+    \n border: 1px solid var(--border-color);
+    \n border-radius: 12px;
+    \n padding: 30px;
+    \n margin-bottom: 30px;
+    \n
+}
+
+\n\n.control-group {
+    \n margin-bottom: 25px;
+    \n display: flex;
+    \n justify-content: center;
+    \n gap: 15px;
+    \n align-items: center;
+    \n
+}
+
+\n\n.control-group label {
+    \n font-weight: 600;
+    \n display: flex;
+    \n align-items: center;
+    \n gap: 10px;
+    \n color: var(--light-text);
+    \n
+}
+
+\n\n.select-control {
+    \n background-color: var(--darker-bg);
+    \n border: 1px solid var(--border-color);
+    \n color: var(--light-text);
+    \n padding: 10px 15px;
+    \n border-radius: 6px;
+    \n font-size: 1rem;
+    \n min-width: 300px;
+    \n cursor: pointer;
+    \n
+}
+
+\n\n.select-control:focus {
+    \n outline: none;
+    \n border-color: var(--primary-color);
+    \n box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    \n
+}
+
+\n\n.sources-grid {
+    \n display: grid;
+    \n grid-template-columns: 1fr 1fr;
+    \n gap: 20px;
+    \n margin-bottom: 25px;
+    \n
+}
+
+\n\n.source-box {
+    \n background-color: var(--darker-bg);
+    \n border: 1px solid var(--border-color);
+    \n border-radius: 10px;
+    \n padding: 20px;
+    \n
+}
+
+\n\n.source-box h3 {
+    \n margin-bottom: 15px;
+    \n font-size: 1.2rem;
+    \n color: var(--light-text);
+    \n
+}
+
+\n\n.source-group {
+    \n display: flex;
+    \n flex-direction: column;
+    \n gap: 12px;
+    \n
+}
+
+\n\n.radio-label {
+    \n display: flex;
+    \n align-items: center;
+    \n gap: 12px;
+    \n padding: 10px;
+    \n border-radius: 6px;
+    \n cursor: pointer;
+    \n transition: background-color 0.2s;
+    \n
+}
+
+\n\n.radio-label:hover {
+    \n background-color: rgba(37, 99, 235, 0.1);
+    \n
+}
+
+\n\n.radio-label input[type=\"radio\"] {
+    \n width: 20px;
+    \n height: 20px;
+    \n cursor: pointer;
+    \n accent-color: var(--primary-color);
+    \n
+}
+
+\n\n.radio-label span:first-of-type {
+    \n font-weight: 600;
+    \n min-width: 120px;
+    \n
+}
+
+\n\n.radio-label .desc {
+    \n font-size: 0.85rem;
+    \n color: #9ca3af;
+    \n font-weight: 400;
+    \n
+}
+
+\n\n.radio-label input[type=\"radio\"]:checked+span+.desc {
+    \n color: var(--primary-color);
+    \n
+}
+
+\n\n
+
+/* Buttons */
+\n.btn {
+    \n padding: 12px 30px;
+    \n border-radius: 8px;
+    \n border: none;
+    \n font-size: 1rem;
+    \n font-weight: 600;
+    \n cursor: pointer;
+    \n transition: all 0.3s ease;
+    \n display: flex;
+    \n align-items: center;
+    \n gap: 8px;
+    \n justify-content: center;
+    \n min-width: 200px;
+    \n
+}
+
+\n\n.btn-primary {
+    \n background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    \n color: white;
+    \n
+}
+
+\n\n.btn-primary:hover:not(:disabled) {
+    \n opacity: 0.9;
+    \n transform: translateY(-2px);
+    \n box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+    \n
+}
+
+\n\n.btn-primary:disabled {
+    \n opacity: 0.5;
+    \n cursor: not-allowed;
+    \n
+}
+
+\n\n.btn-secondary {
+    \n background-color: var(--danger-color);
+    \n color: white;
+    \n
+}
+
+\n\n.btn-secondary:hover:not(:disabled) {
+    \n opacity: 0.9;
+    \n transform: translateY(-2px);
+    \n
+}
+
+\n\n.btn-secondary:disabled {
+    \n opacity: 0.5;
+    \n cursor: not-allowed;
+    \n
+}
+
+\n\n
+
+/* Split Screen */
+\n.split-screen {
+    \n display: grid;
+    \n grid-template-columns: 1fr 1fr;
+    \n gap: 20px;
+    \n margin-bottom: 30px;
+    \n
+}
+
+\n\n.screen-panel {
+    \n background-color: var(--dark-bg);
+    \n border: 1px solid var(--border-color);
+    \n border-radius: 12px;
+    \n overflow: hidden;
+    \n display: flex;
+    \n flex-direction: column;
+    \n
+}
+
+\n\n.screen-panel h3 {
+    \n padding: 15px 20px;
+    \n background-color: var(--darker-bg);
+    \n border-bottom: 1px solid var(--border-color);
+    \n margin: 0;
+    \n
+}
+
+\n\n.screen-content {
+    \n flex: 1;
+    \n position: relative;
+    \n background-color: #000;
+    \n min-height: 400px;
+    \n display: flex;
+    \n align-items: center;
+    \n justify-content: center;
+    \n overflow: hidden;
+    \n
+}
+
+\n\n.screen-content video,
+\n.screen-content img {
+    \n max-width: 100%;
+    \n max-height: 100%;
+    \n object-fit: contain;
+    \n
+}
+
+\n\n.overlay-info {
+    \n position: absolute;
+    \n top: 0;
+    \n left: 0;
+    \n right: 0;
+    \n bottom: 0;
+    \n display: flex;
+    \n flex-direction: column;
+    \n justify-content: space-between;
+    \n padding: 20px;
+    \n pointer-events: none;
+    \n
+}
+
+\n\n.score {
+    \n background-color: rgba(0, 0, 0, 0.7);
+    \n border-radius: 10px;
+    \n padding: 15px 20px;
+    \n text-align: center;
+    \n width: fit-content;
+    \n align-self: center;
+    \n margin-top: 20px;
+    \n
+}
+
+\n\n.team-score {
+    \n font-size: 2.5rem;
+    \n font-weight: bold;
+    \n color: var(--primary-color);
+    \n margin: 0 15px;
+    \n
+}
+
+\n\n.vs {
+    \n color: #9ca3af;
+    \n font-size: 1rem;
+    \n
+}
+
+\n\n.clock {
+    \n background-color: rgba(0, 0, 0, 0.7);
+    \n border-radius: 8px;
+    \n padding: 10px 15px;
+    \n font-size: 1.3rem;
+    \n font-weight: 600;
+    \n color: var(--warning-color);
+    \n width: fit-content;
+    \n align-self: center;
+    \n
+}
+
+\n\n.teams {
+    \n background-color: rgba(0, 0, 0, 0.7);
+    \n border-radius: 8px;
+    \n padding: 10px 15px;
+    \n font-size: 0.9rem;
+    \n align-self: flex-end;
+    \n margin-bottom: 10px;
+    \n
+}
+
+\n\n.market-display {
+    \n background-color: rgba(0, 0, 0, 0.8);
+    \n border-radius: 10px;
+    \n padding: 15px;
+    \n color: var(--light-text);
+    \n font-size: 0.9rem;
+    \n line-height: 1.6;
+    \n
+}
+
+\n\n.panel-stats {
+    \n padding: 15px 20px;
+    \n background-color: var(--darker-bg);
+    \n border-top: 1px solid var(--border-color);
+    \n
+}
+
+\n\n.stat-row {
+    \n display: flex;
+    \n justify-content: space-between;
+    \n padding: 8px 0;
+    \n font-size: 0.9rem;
+    \n
+}
+
+\n\n.stat-row span:first-child {
+    \n color: #9ca3af;
+    \n
+}
+
+\n\n.stat-row strong {
+    \n color: var(--primary-color);
+    \n
+}
+
+\n\n
+
+/* Analysis Results */
+\n.analysis-results {
+    \n background-color: var(--dark-bg);
+    \n border: 1px solid var(--border-color);
+    \n border-radius: 12px;
+    \n padding: 30px;
+    \n
+}
+
+\n\n.analysis-results h2 {
+    \n margin-bottom: 25px;
+    \n color: var(--light-text);
+    \n
+}
+
+\n\n
+
+/* Sync Status Box */
+\n.sync-status-box {
+    \n background-color: var(--darker-bg);
+    \n border: 1px solid var(--border-color);
+    \n border-radius: 10px;
+    \n padding: 20px;
+    \n margin-bottom: 25px;
+    \n display: grid;
+    \n grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    \n gap: 20px;
+    \n
+}
+
+\n\n.metric {
+    \n display: flex;
+    \n flex-direction: column;
+    \n gap: 8px;
+    \n
+}
+
+\n\n.metric label {
+    \n font-size: 0.9rem;
+    \n color: #9ca3af;
+    \n font-weight: 500;
+    \n
+}
+
+\n\n.status-badge {
+    \n padding: 8px 12px;
+    \n border-radius: 6px;
+    \n font-weight: 600;
+    \n font-size: 0.95rem;
+    \n width: fit-content;
+    \n
+}
+
+\n\n.status-badge.active {
+    \n background-color: var(--success-bg);
+    \n color: var(--success-color);
+    \n
+}
+
+\n\n.status-badge.inactive {
+    \n background-color: var(--danger-bg);
+    \n color: var(--danger-color);
+    \n
+}
+
+\n\n.delay-value {
+    \n font-size: 1.3rem;
+    \n font-weight: 700;
+    \n color: var(--warning-color);
+    \n
+}
+
+\n\n.delay-value.acceptable {
+    \n color: var(--success-color);
+    \n
+}
+
+\n\n.delay-value.critical {
+    \n color: var(--danger-color);
+    \n
+}
+
+\n\n.confidence-bar {
+    \n background-color: var(--darker-bg);
+    \n border-radius: 6px;
+    \n height: 30px;
+    \n position: relative;
+    \n overflow: hidden;
+    \n border: 1px solid var(--border-color);
+    \n
+}
+
+\n\n.confidence-fill {
+    \n height: 100%;
+    \n background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    \n border-radius: 6px;
+    \n transition: width 0.3s ease;
+    \n display: flex;
+    \n align-items: center;
+    \n justify-content: center;
+    \n
+}
+
+\n\n.confidence-text {
+    \n position: absolute;
+    \n top: 50%;
+    \n left: 50%;
+    \n transform: translate(-50%, -50%);
+    \n font-weight: 600;
+    \n font-size: 0.85rem;
+    \n color: white;
+    \n text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    \n width: 100%;
+    \n text-align: center;
+    \n
+}
+
+\n\n
+
+/* Opportunities */
+\n.opportunities-box {
+    \n background-color: var(--darker-bg);
+    \n border: 1px solid var(--border-color);
+    \n border-radius: 10px;
+    \n padding: 20px;
+    \n
+}
+
+\n\n.opportunities-box h3 {
+    \n margin-bottom: 15px;
+    \n color: var(--light-text);
+    \n
+}
+
+\n\n.opportunities-list {
+    \n display: flex;
+    \n flex-direction: column;
+    \n gap: 15px;
+    \n
+}
+
+\n\n.opportunity-card {
+    \n background-color: var(--darker-bg);
+    \n border-left: 4px solid var(--primary-color);
+    \n border-radius: 8px;
+    \n padding: 15px;
+    \n transition: all 0.3s ease;
+    \n
+}
+
+\n\n.opportunity-card:hover {
+    \n border-left-color: var(--secondary-color);
+    \n transform: translateX(5px);
+    \n
+}
+
+\n\n.opportunity-card.high-confidence {
+    \n border-left-color: var(--success-color);
+    \n background: linear-gradient(90deg, rgba(16, 185, 129, 0.05), transparent);
+    \n
+}
+
+\n\n.opp-header {
+    \n display: flex;
+    \n justify-content: space-between;
+    \n align-items: start;
+    \n margin-bottom: 10px;
+    \n
+}
+
+\n\n.opp-type {
+    \n font-weight: 600;
+    \n color: var(--primary-color);
+    \n font-size: 1rem;
+    \n
+}
+
+\n\n.opp-confidence {
+    \n background-color: rgba(37, 99, 235, 0.2);
+    \n color: var(--primary-color);
+    \n padding: 4px 10px;
+    \n border-radius: 4px;
+    \n font-size: 0.85rem;
+    \n font-weight: 600;
+    \n
+}
+
+\n\n.opp-description {
+    \n color: var(--light-text);
+    \n margin-bottom: 10px;
+    \n font-size: 0.95rem;
+    \n
+}
+
+\n\n.opp-details {
+    \n display: grid;
+    \n grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    \n gap: 10px;
+    \n font-size: 0.85rem;
+    \n color: #9ca3af;
+    \n margin-bottom: 10px;
+    \n
+}
+
+\n\n.opp-detail-item {
+    \n display: flex;
+    \n justify-content: space-between;
+    \n padding: 5px 0;
+    \n
+}
+
+\n\n.opp-detail-label {
+    \n color: #6b7280;
+    \n
+}
+
+\n\n.opp-detail-value {
+    \n color: var(--light-text);
+    \n font-weight: 500;
+    \n
+}
+
+\n\n.opp-action {
+    \n display: flex;
+    \n gap: 10px;
+    \n margin-top: 10px;
+    \n
+}
+
+\n\n.opp-btn {
+    \n padding: 6px 12px;
+    \n border-radius: 4px;
+    \n border: none;
+    \n font-size: 0.85rem;
+    \n font-weight: 600;
+    \n cursor: pointer;
+    \n transition: all 0.2s ease;
+    \n
+}
+
+\n\n.opp-btn-execute {
+    \n background-color: var(--success-color);
+    \n color: white;
+    \n
+}
+
+\n\n.opp-btn-execute:hover {
+    \n opacity: 0.9;
+    \n
+}
+
+\n\n.opp-btn-details {
+    \n background-color: var(--primary-color);
+    \n color: white;
+    \n
+}
+
+\n\n.opp-btn-details:hover {
+    \n opacity: 0.9;
+    \n
+}
+
+\n\n.loading {
+    \n text-align: center;
+    \n color: #9ca3af;
+    \n padding: 30px;
+    \n font-style: italic;
+    \n
+}
+
+\n\n
+/* Responsive Design */
+\n@media (max-width: 1024px) {
+    \n .sources-grid {
+        \n grid-template-columns: 1fr;
+        \n
+    }
+
+    \n \n .split-screen {
+        \n grid-template-columns: 1fr;
+        \n
+    }
+
+    \n \n .sync-status-box {
+        \n grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        \n
+    }
+
+    \n
+}
+
+\n\n@media (max-width: 768px) {
+    \n .header h1 {
+        \n font-size: 1.8rem;
+        \n
+    }
+
+    \n \n .dual-analysis-container {
+        \n padding: 10px;
+        \n
+    }
+
+    \n \n .source-selection,
+    \n .analysis-results {
+        \n padding: 20px;
+        \n
+    }
+
+    \n \n .control-group {
+        \n flex-direction: column;
+        \n align-items: stretch;
+        \n
+    }
+
+    \n \n .select-control {
+        \n min-width: auto;
+        \n width: 100%;
+        \n
+    }
+
+    \n \n .btn {
+        \n width: 100%;
+        \n min-width: auto;
+        \n
+    }
+
+    \n \n .sync-status-box {
+        \n grid-template-columns: 1fr;
+        \n
+    }
+
+    \n \n .opp-details {
+        \n grid-template-columns: 1fr;
+        \n
+    }
+
+    \n
+}
+
+\n\n
+
+/* Footer */
+\n.footer {
+    \n text-align: center;
+    \n margin-top: 50px;
+    \n padding-top: 20px;
+    \n border-top: 1px solid var(--border-color);
+    \n color: #6b7280;
+    \n font-size: 0.9rem;
+    \n
+}
+
+\n

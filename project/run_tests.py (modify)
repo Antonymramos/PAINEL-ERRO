@@ -1,0 +1,13 @@
+from django.test import TestLoader, TextTestRunner, SimpleTestCase
+import unittest
+
+class MyTests(SimpleTestCase):
+    def test_example(self):
+        self.assertEqual(1 + 1, 2)
+
+if __name__ == '__main__':
+    loader = TestLoader()
+    suite = loader.loadTestsFromTestCase(MyTests)
+    runner = TextTestRunner()
+    result = runner.run(suite)
+    print(f'Tests run: {result.testsRun}, Failures: {len(result.failures)}, Errors: {len(result.errors)}')
